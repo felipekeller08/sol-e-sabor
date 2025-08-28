@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sol & Sabor — Cozinha Artesanal</title>
+  <meta name="description" content="Restaurante com pratos artesanais, delivery rápido e ambiente acolhedor. Peça online ou reserve sua mesa." />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            brand: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              300: '#fdba74',
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              800: '#9a3412',
+              900: '#7c2d12'
+            },
+            butter: '#FFE8A3'
+          },
+          boxShadow: {
+            glow: '0 10px 40px rgba(249, 115, 22, .25)'
+          },
+          backgroundImage: {
+            'pattern-dots': 'radial-gradient(rgba(0,0,0,.06) 2px, transparent 2px)',
+            'hero-grad': 'linear-gradient(120deg, #fff 0%, #fff7ed 40%, #fff 100%)'
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="assets/css/custom.css" />
+</head>
+<body class="bg-white text-neutral-800 antialiased selection:bg-brand-100 selection:text-brand-800">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 group">
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-white shadow-glow">
+          <i class="fa-solid fa-sun"></i>
+        </span>
+        <span class="font-display font-semibold text-xl tracking-tight">Sol & Sabor</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#menu" class="hover:text-brand-600">Cardápio</a>
+        <a href="#vantagens" class="hover:text-brand-600">Vantagens</a>
+        <a href="#avaliacoes" class="hover:text-brand-600">Avaliações</a>
+        <a href="#galeria" class="hover:text-brand-600">Galeria</a>
+        <a href="#contato" class="hover:text-brand-600">Contato</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="btnReserve" class="hidden sm:inline-flex px-4 py-2 rounded-lg border border-neutral-300 hover:bg-neutral-50">
+          <i class="fa-regular fa-calendar-check mr-2"></i> Reservar
+        </button>
+        <button id="btnOrder" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white shadow-glow">
+          <i class="fa-solid fa-motorcycle mr-2"></i> Peça agora
+        </button>
+        <button id="btnMenu" class="md:hidden text-2xl ml-2"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div id="mobileNav" class="md:hidden hidden border-t border-neutral-200">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#menu" class="block">Cardápio</a>
+        <a href="#vantagens" class="block">Vantagens</a>
+        <a href="#avaliacoes" class="block">Avaliações</a>
+        <a href="#galeria" class="block">Galeria</a>
+        <a href="#contato" class="block">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-hero-grad">
+    <div class="absolute inset-0 pointer-events-none bg-pattern-dots bg-[length:18px_18px]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 relative">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-sm bg-butter/80 text-amber-900 ring-1 ring-amber-300">
+            <i class="fa-solid fa-fire"></i> Cozinha artesanal com ingredientes frescos
+          </span>
+          <h1 class="mt-4 font-display text-4xl sm:text-5xl md:text-6xl leading-none tracking-tight text-neutral-900">
+            Sabor de <span class="text-brand-600">sol</span>, cheiro de <span class="text-brand-600">brasa</span>.
+          </h1>
+          <p class="mt-4 text-lg text-neutral-600 max-w-xl">
+            Burgers autorais, saladas vibrantes e porções perfeitas. Delivery rápido e atendimento apaixonado.
+          </p>
+          <div class="mt-6 flex gap-3">
+            <a href="#menu" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white shadow-glow">
+              Ver cardápio
+            </a>
+            <button id="btnWhatsHero" class="px-5 py-3 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50">
+              <i class="fa-brands fa-whatsapp mr-2 text-green-600"></i> Pedir no WhatsApp
+            </button>
+          </div>
+          <div class="mt-6 flex items-center gap-6 text-sm text-neutral-600">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-500"></i> Entrega rápida</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-leaf text-emerald-500"></i> Ingredientes selecionados</div>
+            <div class="flex items-center gap-2"><i class="fa-solid fa-star text-yellow-400"></i> 4.8/5 avaliações</div>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=1600&auto=format&fit=crop" alt="Burger artesanal suculento" class="rounded-3xl shadow-2xl shadow-brand-500/20">
+          <div class="absolute -bottom-6 -left-6 bg-white/90 backdrop-blur rounded-2xl border border-neutral-200 p-4 shadow-lg">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400&auto=format&fit=crop" class="h-14 w-14 object-cover rounded-xl" alt="Fritas trufadas">
+              <div class="text-sm">
+                <div class="font-semibold">Combo favorito</div>
+                <div class="text-neutral-500">Smash + Fritas trufadas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vantagens -->
+  <section id="vantagens" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-5">
+        <div class="rounded-2xl border border-neutral-200 p-5 bg-white hover:shadow-md transition">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 grid place-items-center mb-3"><i class="fa-solid fa-location-dot"></i></div>
+          <h3 class="font-semibold">Entrega em até 35min</h3>
+          <p class="text-sm text-neutral-600 mt-1">Para a região central e bairros próximos.</p>
+        </div>
+        <div class="rounded-2xl border border-neutral-200 p-5 bg-white hover:shadow-md transition">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 grid place-items-center mb-3"><i class="fa-solid fa-gift"></i></div>
+          <h3 class="font-semibold">Cashback de 5%</h3>
+          <p class="text-sm text-neutral-600 mt-1">Acumule em pedidos acima de R$ 60,00.</p>
+        </div>
+        <div class="rounded-2xl border border-neutral-200 p-5 bg-white hover:shadow-md transition">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 grid place-items-center mb-3"><i class="fa-solid fa-baby"></i></div>
+          <h3 class="font-semibold">Kids friendly</h3>
+          <p class="text-sm text-neutral-600 mt-1">Área kids e combos infantis.</p>
+        </div>
+        <div class="rounded-2xl border border-neutral-200 p-5 bg-white hover:shadow-md transition">
+          <div class="h-10 w-10 rounded-lg bg-brand-100 text-brand-700 grid place-items-center mb-3"><i class="fa-solid fa-leaf"></i></div>
+          <h3 class="font-semibold">Opções veggie</h3>
+          <p class="text-sm text-neutral-600 mt-1">Receitas saborosas sem carne.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cardápio -->
+  <section id="menu" class="py-20 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display text-3xl md:text-5xl tracking-tight">Nosso <span class="text-brand-600">Cardápio</span></h2>
+          <p class="text-neutral-600 mt-2">Escolha sua vibe de hoje. Clique nas categorias:</p>
+        </div>
+        <button class="px-4 py-2 rounded-lg bg-white border border-neutral-200 hover:bg-neutral-100" id="btnOpenFullMenu">
+          Ver cardápio completo
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-6 flex flex-wrap gap-2" id="menuTabs">
+        <button class="tab-btn active" data-tab="burgers">Burgers</button>
+        <button class="tab-btn" data-tab="porcoes">Porções</button>
+        <button class="tab-btn" data-tab="saladas">Saladas</button>
+        <button class="tab-btn" data-tab="bebidas">Bebidas</button>
+        <button class="tab-btn" data-tab="doces">Doces</button>
+      </div>
+
+      <!-- Grid -->
+      <div id="menuGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Combos -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-50 to-amber-100 border border-amber-200 p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" class="h-40 w-40 object-cover rounded-2xl shadow" alt="Fritas crocantes">
+        <div class="flex-1">
+          <h3 class="font-display text-2xl md:text-3xl tracking-tight">Quarta do Combo</h3>
+          <p class="text-neutral-700 mt-1">Burger + Fritas + Refri por <span class="font-bold text-brand-700">R$ 39,90</span>. Válido das 18h às 22h.</p>
+        </div>
+        <button class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white shadow-glow order-now">Quero esse combo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avaliações -->
+  <section id="avaliacoes" class="py-20 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="font-display text-3xl md:text-5xl tracking-tight">Amor à primeira <span class="text-brand-600">mordida</span></h2>
+        <p class="text-neutral-600 mt-2">Veja o que estão falando da gente:</p>
+      </div>
+
+      <div id="reviewsGrid" class="mt-10 grid md:grid-cols-3 gap-6"></div>
+      <div class="mt-6 text-center">
+        <button id="btnMoreReviews" class="px-5 py-3 rounded-xl bg-white border border-neutral-200 hover:bg-neutral-100">Ver mais avaliações</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section id="galeria" class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <img class="rounded-xl h-40 md:h-48 w-full object-cover" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1200&auto=format&fit=crop" alt="Salão aconchegante">
+        <img class="rounded-xl h-40 md:h-48 w-full object-cover" src="https://images.unsplash.com/photo-1526318472351-c75fcf070305?q=80&w=1200&auto=format&fit=crop" alt="Sobremesas da casa">
+        <img class="rounded-xl h-40 md:h-48 w-full object-cover" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="Detalhe da louça">
+        <img class="rounded-xl h-40 md:h-48 w-full object-cover" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=1200&auto=format&fit=crop" alt="Burger autoral">
+        <img class="rounded-xl h-40 md:h-48 w-full object-cover" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop" alt="Entrada do restaurante">
+      </div>
+    </div>
+  </section>
+
+  <!-- Local & Contato -->
+  <section id="contato" class="py-16 bg-neutral-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <h3 class="font-display text-3xl tracking-tight">Venha nos visitar</h3>
+          <p class="text-neutral-600 mt-2">Av. do Sol, 123 — Centro, Caxias do Sul/RS</p>
+          <div class="mt-4 grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white border border-neutral-200 p-5">
+              <div class="font-semibold">Horários</div>
+              <p class="text-neutral-600 text-sm mt-1">Seg–Qui: 18h–23h<br>Sex–Dom: 18h–00h</p>
+            </div>
+            <div class="rounded-2xl bg-white border border-neutral-200 p-5">
+              <div class="font-semibold">Contato</div>
+              <p class="text-neutral-600 text-sm mt-1">WhatsApp: (54) 99999-0000<br>Instagram: @solesabor</p>
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3">
+            <button id="btnWhatsFooter" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white shadow-glow">Pedir no WhatsApp</button>
+            <button id="btnReserve2" class="px-5 py-3 rounded-xl border border-neutral-300 bg-white hover:bg-neutral-50">Reservar mesa</button>
+          </div>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-neutral-200 shadow-sm">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.5624245833988!2d-46.22402831219983!3d-23.548235706457238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce77d1d423dfd3%3A0x8a8bcb5ed1a4f7dc!2sAv.%20Paulista%20-%20Br%C3%A1s%20Cubas%2C%20Mogi%20das%20Cruzes%20-%20SP%2C%2008742-330!5e0!3m2!1spt-BR!2sbr!4v1756334439937!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe> alt="Mapa aproximado" class="w-full h-[350px] object-cover">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-sm text-neutral-500">© 2025 Sol & Sabor. Todos os direitos reservados.</div>
+        <div class="flex items-center gap-4 text-neutral-600">
+          <a href="#" class="hover:text-brand-600"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="hover:text-brand-600"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="hover:text-brand-600"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Overlays & Panels -->
+  <div id="menuOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-header">
+        <h4 class="font-semibold">Cardápio completo</h4>
+        <button id="closeMenuOverlay" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="overlay-body">
+        <div id="fullMenuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="orderPanel" class="order-panel hidden" aria-live="polite">
+    <div class="order-header">
+      <strong>Seu pedido</strong>
+      <button id="closeOrder" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="orderBody" class="order-body"></div>
+    <div class="order-footer">
+      <div class="text-sm text-neutral-600">Total</div>
+      <div id="orderTotal" class="font-semibold text-lg">R$ 0,00</div>
+      <button id="btnCheckout" class="ml-auto px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white">Finalizar</button>
+    </div>
+  </aside>
+
+  <div id="reserveOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-header">
+        <h4 class="font-semibold">Reservar mesa</h4>
+        <button id="closeReserve" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="overlay-body">
+        <form id="reserveForm" class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="form-label">Nome</label>
+            <input type="text" class="form-input" required placeholder="Seu nome">
+          </div>
+          <div>
+            <label class="form-label">Telefone</label>
+            <input type="tel" class="form-input" required placeholder="(xx) xxxxx-xxxx">
+          </div>
+          <div>
+            <label class="form-label">Data</label>
+            <input type="date" class="form-input" required>
+          </div>
+          <div>
+            <label class="form-label">Hora</label>
+            <input type="time" class="form-input" required>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="form-label">Observações</label>
+            <textarea class="form-textarea" rows="3" placeholder="Ex.: mesa perto da janela"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-600 text-white" type="submit">Confirmar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

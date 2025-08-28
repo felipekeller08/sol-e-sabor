@@ -1,0 +1,45 @@
+/* Minimal, Tailwind-friendly utilities */
+.tab-btn{
+  @apply px-4 py-2 rounded-full border border-neutral-300 bg-white text-sm hover:bg-neutral-100 transition;
+}
+.tab-btn.active{
+  @apply bg-brand-500 border-brand-500 text-white;
+}
+.overlay{
+  position: fixed; inset: 0; background: rgba(0,0,0,.5);
+  display: grid; place-items: center; z-index: 60;
+}
+.overlay-card{
+  width: min(1000px, 94vw);
+  max-height: 86vh;
+  background: #fff; color: #111; border: 1px solid #e5e5e5;
+  border-radius: 1rem; box-shadow: 0 20px 80px rgba(0,0,0,.2);
+  display: grid; grid-template-rows: auto 1fr;
+}
+.overlay-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: .9rem 1rem; border-bottom: 1px solid #eee;
+  position: sticky; top:0; background:#fff; z-index:1;
+}
+.overlay-body{ padding: 1rem; overflow:auto; }
+
+.icon-btn{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:.5rem; border-radius:.6rem; background:#fff; border:1px solid #e5e5e5;
+}
+.icon-btn:hover{ background:#f7f7f7; }
+
+.form-label{ @apply text-sm text-neutral-700; }
+.form-input{ @apply w-full px-3 py-2 rounded-lg border border-neutral-300 bg-white; }
+.form-textarea{ @apply w-full px-3 py-2 rounded-lg border border-neutral-300 bg-white; }
+
+.order-panel{
+  position: fixed; right: 20px; bottom: 20px; width: min(420px, 92vw);
+  background:#fff; border:1px solid #e5e5e5; border-radius: 1rem; box-shadow: 0 24px 100px rgba(0,0,0,.25);
+  z-index: 70; display: grid; grid-template-rows: auto 1fr auto;
+}
+.order-header{ display:flex; align-items:center; justify-content:space-between; padding:.8rem 1rem; border-bottom:1px solid #eee; }
+.order-body{ padding: .8rem 1rem; max-height: 52vh; overflow:auto; }
+.order-footer{ display:flex; align-items:center; gap:.75rem; padding:.8rem 1rem; border-top:1px solid #eee; }
+
+.order-item{ display:flex; align-items:center; justify-content:space-between; gap:.5rem; padding:.5rem 0; border-bottom:1px dashed #eee; }
+.qty-btn{ @apply w-8 h-8 rounded-md border border-neutral-300 bg-white hover:bg-neutral-100; }
